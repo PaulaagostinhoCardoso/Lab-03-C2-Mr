@@ -1,0 +1,237 @@
+<app-navbar [transparent]="true" />
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">🔥 {{ i18n.t('heroBadge') }}</div>
+      <h1 class="hero-title">
+        {{ i18n.t('heroTitle') }}
+      </h1>
+      <p class="hero-subtitle">
+        {{ i18n.t('heroSubtitle') }}
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/menu" class="btn-hero-primary" id="hero-order-now">
+          <lucide-icon name="shopping-cart" [size]="18" style="margin-right: 8px;"></lucide-icon>
+          {{ i18n.t('quickOrder') }}
+        </a>
+        <a href="#how-it-works" class="btn-hero-secondary" id="hero-learn-more">
+          {{ i18n.t('howItWorks') }}
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <span class="avatar">👩</span>
+          <span class="avatar">👨</span>
+          <span class="avatar">👩‍🦱</span>
+          <span class="avatar">👱</span>
+        </div>
+        <p class="trust-text"><strong>+50.000</strong> {{ i18n.t('trustText') }}</p>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card main-card">
+        <img [src]="heroCards.main.image" alt="Pizza Margherita" class="hero-card-img" />
+        <div class="hero-card-info">
+          <p class="hero-card-name">{{ heroCards.main.name }}</p>
+          <p class="hero-card-price">{{ heroCards.main.price }}</p>
+        </div>
+        <span class="hero-card-rating">⭐ {{ heroCards.main.rating }}</span>
+      </div>
+      <div class="hero-card side-card card-left">
+        <img [src]="heroCards.left.image" alt="Classic Burger" class="hero-side-img" />
+        <div>
+          <p>{{ heroCards.left.name }}</p>
+          <p>{{ heroCards.left.price }}</p>
+        </div>
+      </div>
+      <div class="hero-card side-card card-right">
+        <img [src]="heroCards.right.image" alt="Pasta Carbonara" class="hero-side-img" />
+        <div>
+          <p>{{ heroCards.right.name }}</p>
+          <p>{{ heroCards.right.price }}</p>
+        </div>
+      </div>
+      <div class="delivery-badge">
+        <span>🛵</span>
+        <div>
+          <p class="badge-label">{{ i18n.t('deliveryIn') }}</p>
+          <p class="badge-time">30 min</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section">
+  <div class="stats-container">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-card">
+        <p class="stat-value">{{ stat.value }}</p>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section categories-section" id="categories">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">{{ i18n.t('categories') }}</span>
+      <h2 class="section-title">{{ i18n.t('categoriesTitle') }}</h2>
+      <p class="section-subtitle">{{ i18n.t('categoriesSubtitle') }}</p>
+    </div>
+    <div class="categories-grid">
+      @for (cat of categories(); track cat.name) {
+        <a routerLink="/menu" class="category-card" [id]="'cat-' + cat.name.toLowerCase()">
+          <div class="cat-img-wrap">
+            <img [src]="cat.image" [alt]="cat.name" class="cat-image" loading="lazy" />
+            <div class="cat-img-overlay">
+              <span class="cat-emoji">{{ cat.icon }}</span>
+            </div>
+          </div>
+          <p class="cat-name">{{ cat.name }}</p>
+          <p class="cat-count">{{ cat.count }} {{ i18n.t('dishesLabel') }}</p>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section how-section" id="how-it-works">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">{{ i18n.t('howItWorks') }}</span>
+      <h2 class="section-title">{{ i18n.t('howTitle') }}</h2>
+      <p class="section-subtitle">{{ i18n.t('howSubtitle') }}</p>
+    </div>
+    <div class="steps-grid">
+      @for (s of steps; track s.step) {
+        <div class="step-card">
+          <div class="step-number">{{ s.step }}</div>
+          <div class="step-icon">
+            <lucide-icon [name]="s.icon" [size]="40"></lucide-icon>
+          </div>
+          <h3 class="step-title">{{ s.title }}</h3>
+          <p class="step-desc">{{ s.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section features-section" id="features">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">{{ i18n.t('features') }}</span>
+      <h2 class="section-title">{{ i18n.t('advantages') }}</h2>
+    </div>
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card" [style.--accent]="f.color">
+          <div class="feature-icon-wrap">
+            <lucide-icon [name]="f.icon" [size]="26" [style.color]="f.color"></lucide-icon>
+          </div>
+          <h3 class="feature-title">{{ f.title }}</h3>
+          <p class="feature-desc">{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section testimonials-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">{{ i18n.t('testimonials') }}</span>
+      <h2 class="section-title">{{ i18n.t('testimonialsTitle') }}</h2>
+    </div>
+    <div class="testimonials-grid">
+      @for (t of testimonials; track t.name) {
+        <div class="testimonial-card">
+          <div class="stars">
+            @for (s of [1,2,3,4,5]; track s) {
+              <span>⭐</span>
+            }
+          </div>
+          <p class="testimonial-text">"{{ t.text }}"</p>
+          <div class="testimonial-author">
+            <span class="testimonial-avatar">{{ t.avatar }}</span>
+            <div>
+              <p class="author-name">{{ t.name }}</p>
+              <p class="author-role">{{ t.role }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-section">
+  <div class="cta-container">
+    <div class="cta-content">
+      <h2 class="cta-title">{{ i18n.t('ctaTitle') }}</h2>
+      <p class="cta-subtitle">{{ i18n.t('ctaSubtitle') }}</p>
+      <div class="cta-actions">
+        <a routerLink="/menu" class="btn-cta-primary" id="cta-menu-btn">{{ i18n.t('viewMenu') }}</a>
+        <button class="btn-cta-secondary" id="cta-register-btn" routerLink="/register">{{ i18n.t('createFreeAccount') }}</button>
+      </div>
+    </div>
+    <div class="cta-emoji-cloud">
+      <span>🍕</span><span>🍔</span><span>🍜</span>
+      <span>🥗</span><span>🍰</span><span>🥤</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🍔 Food<span>Express</span></div>
+      <p class="footer-tagline">{{ i18n.t('footerTagline') }}</p>
+      <div class="footer-social">
+        <a href="#" class="social-link"><lucide-icon name="facebook" [size]="20"></lucide-icon></a>
+        <a href="#" class="social-link"><lucide-icon name="instagram" [size]="20"></lucide-icon></a>
+        <a href="#" class="social-link"><lucide-icon name="twitter" [size]="20"></lucide-icon></a>
+      </div>
+    </div>
+    <div class="footer-links-group">
+      <h4>{{ i18n.t('platform') }}</h4>
+      <a routerLink="/menu">{{ i18n.t('menu') }}</a>
+      <a href="#how-it-works">{{ i18n.t('howItWorks') }}</a>
+      <a href="#">{{ i18n.t('promotions') }}</a>
+      <a href="#">{{ i18n.t('mobileApp') }}</a>
+    </div>
+    <div class="footer-links-group">
+      <h4>{{ i18n.t('support') }}</h4>
+      <a href="#">{{ i18n.t('helpCenter') }}</a>
+      <a href="#">{{ i18n.t('contact') }}</a>
+      <a href="#">{{ i18n.t('complaints') }}</a>
+      <a href="#">{{ i18n.t('privacyPolicy') }}</a>
+    </div>
+    <div class="footer-links-group">
+      <h4>{{ i18n.t('contact') }}</h4>
+      <p><lucide-icon name="mail" [size]="14" style="margin-right: 8px;"></lucide-icon> suporte&#64;foodexpress.ao</p>
+      <p><lucide-icon name="phone" [size]="14" style="margin-right: 8px;"></lucide-icon> +244 923 000 000</p>
+      <p><lucide-icon name="clock" [size]="14" style="margin-right: 8px;"></lucide-icon> {{ i18n.t('openingHours') }}</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FoodExpress. {{ i18n.t('allRightsReserved') }}</p>
+    <p>{{ i18n.t('hostedOn') }}</p>
+  </div>
+</footer>
